@@ -1,0 +1,30 @@
+[project]
+name = "vtt"
+version = "0.1.0"
+description = "Transcribe a folder of videos and HLS playlists with mlx-whisper"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "mlx-whisper>=0.4.3",
+    "m3u8>=6.0",
+]
+
+[project.scripts]
+vtt = "vtt.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end test that downloads and runs a Whisper model"]
+addopts = "-m 'not slow'"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
